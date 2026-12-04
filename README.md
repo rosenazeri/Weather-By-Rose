@@ -10,19 +10,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=black)
 ![dependencies](https://img.shields.io/badge/dependencies-none-2ea44f)
 
-🔗 **نسخه‌ی زنده:** https://USERNAME.github.io/REPO
-
 ---
-
-## 🖼️ تصاویر
-
-<table>
-  <tr>
-    <td align="center"><b>روز</b><br><img src="screenshots/day.png" width="400" alt="حالت روز"></td>
-    <td align="center"><b>شب</b><br><img src="screenshots/night.png" width="400" alt="حالت شب"></td>
-    <td align="center"><b>گوشی</b><br><img src="screenshots/mobile.png" width="200" alt="نمای گوشی"></td>
-  </tr>
-</table>
 
 ## ✨ امکانات
 
@@ -113,7 +101,7 @@ python3 -m http.server 8000
 
 ## 👤 سازنده
 
-- نام و نام خانوادگی: …
-- شماره دانشجویی: …
+- نام و نام خانوادگی: رز ناظری
+- شماره دانشجویی: 40231423
 
 </div>
