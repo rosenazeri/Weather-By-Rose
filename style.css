@@ -1,0 +1,579 @@
+/* رنگ‌ها و چند مقدار دیگر که در جاهای مختلف لازم می‌شوند */
+:root {
+  --cream: #fdfcf0;
+  --blue: #1f6fd8;
+  --blue-dark: #1553ad;
+  --sky: #3d94f0;
+  --navy: #06214f;
+  --muted: #4a5f86;
+  --line: #cfe1f8;
+  --warm: #c2410c;
+  --cool: #1553ad;
+}
+
+/* با این قاعده، فاصله‌ی داخلی و لبه جزو پهنای عنصر حساب می‌شوند و چیزی از کادر بیرون نمی‌زند */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* قلم و رنگ کلی صفحه؛ زمینه‌ی کرم با یک نوار آبی خیلی کمرنگ بالای آن */
+body {
+  margin: 0;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  line-height: 1.7;
+  color: var(--navy);
+  background: linear-gradient(180deg, #dcecfd 0, var(--cream) 340px);
+  background-color: var(--cream);
+  min-height: 100vh;
+}
+
+/* همه‌ی محتوا وسط صفحه و با پهنای محدود */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 16px 56px;
+}
+
+/* متنی که دیده نمی‌شود ولی صفحه‌خوان آن را می‌خواند */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* عنوان و دکمه‌ی یکا کنار هم */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* عنوان صفحه؛ درشت و خیلی ضخیم، به رنگ آبی */
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--blue);
+}
+
+/* عنوان بخش‌ها */
+.section-title {
+  margin: 32px 0 14px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--blue);
+}
+
+/* دکمه‌ی تغییر بین سلسیوس و فارنهایت */
+.unit-button {
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  background: transparent;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* وقتی موشواره روی دکمه‌ی یکا می‌رود */
+.unit-button:hover {
+  color: var(--cream);
+  background: var(--blue);
+}
+
+/* کادر متن و دکمه‌ی جستجو در یک ردیف */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+/* کادر نام شهر؛ با min-width صفر در صفحه‌های باریک می‌تواند کوچک شود */
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 22px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--navy);
+  background: #ffffff;
+  border: 3px solid var(--blue);
+  border-radius: 999px;
+}
+
+/* دکمه‌ی جستجو؛ با flex: none در صفحه‌های باریک کوچک نمی‌شود */
+.search-button {
+  flex: none;
+  padding: 14px 32px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--cream);
+  background: var(--blue);
+  border: 3px solid var(--blue);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* وقتی موشواره روی دکمه‌ی جستجو می‌رود */
+.search-button:hover:not(:disabled) {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
+
+/* دکمه‌ی جستجو وقتی منتظر پاسخ هستیم کم‌رنگ می‌شود */
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* دور عنصری که با صفحه‌کلید انتخاب شده خط می‌کشد */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f2a93b;
+  outline-offset: 3px;
+}
+
+/* تا وقتی درخواستی در جریان است، روی این دکمه‌ها نمی‌شود کلیک کرد */
+body.loading .choice-button,
+body.loading .chip {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* دکمه‌های شهرهای اخیر کنار هم و در صورت نیاز در چند ردیف */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* یکی از دکمه‌های شهرهای اخیر */
+.chip {
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue-dark);
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* وقتی موشواره روی شهر اخیر می‌رود */
+.chip:hover {
+  color: var(--cream);
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+/* کادر پیام‌ها؛ رنگ هر نوع پیام در سه قاعده‌ی بعدی می‌آید */
+.message {
+  margin-top: 18px;
+  padding: 12px 18px;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 2px solid transparent;
+}
+
+/* پیام خطا */
+.message.error {
+  color: #8a1c1c;
+  background: #fde8e8;
+  border-color: #f5b5b5;
+}
+
+/* پیام اطلاع‌رسانی، مثلاً «در حال دریافت» */
+.message.info {
+  color: var(--blue-dark);
+  background: #e3effd;
+  border-color: var(--line);
+}
+
+/* پیام هشدار، مثلاً وقتی داده‌ی قدیمی نشان داده می‌شود */
+.message.warning {
+  color: #7a4b00;
+  background: #fff1cc;
+  border-color: #f0d68a;
+}
+
+/* فهرست نتایج جستجو، بدون نقطه‌ی اول خط */
+.choices-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* هر نتیجه یک دکمه‌ی تمام‌عرض است */
+.choice-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 14px 22px;
+  font: inherit;
+  text-align: start;
+  color: var(--navy);
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+/* وقتی موشواره روی یک نتیجه می‌رود */
+.choice-button:hover {
+  border-color: var(--blue);
+  background: #eef5fe;
+}
+
+/* نام شهر در هر نتیجه */
+.choice-name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--blue-dark);
+}
+
+/* استان و کشور در هر نتیجه */
+.choice-detail {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* نوشته‌ای که می‌گوید داده از حافظه‌ی موقت آمده */
+.data-note {
+  margin: 18px 0 0;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #14532d;
+  background: #e5f5ea;
+  border-radius: 999px;
+}
+
+/* همان نوشته وقتی داده قدیمی است، با رنگ هشدار */
+.data-note.stale {
+  color: #7a4b00;
+  background: #fff1cc;
+}
+
+/* دما چپ‌به‌راست نوشته می‌شود تا علامت منفی و °C جابه‌جا نشوند */
+.temp {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* کارت بزرگ هوای فعلی؛ حالت عادی‌اش روز است: آسمان آبی با ابر در پایین */
+.current-card {
+  position: relative;
+  margin-top: 18px;
+  padding: 28px 28px 76px;
+  overflow: hidden;
+  color: var(--navy);
+  background: linear-gradient(200deg, #3d94f0 0%, #6db2f6 55%, #a9d5fb 100%);
+  border-radius: 36px;
+}
+
+/* ابرهای روز؛ فقط تزئین هستند و پشت محتوای کارت قرار می‌گیرند */
+.current-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -46px;
+  height: 130px;
+  background:
+    radial-gradient(circle at 8% 100%, rgba(255, 255, 255, 0.85) 0 62px, transparent 63px),
+    radial-gradient(circle at 26% 100%, rgba(255, 255, 255, 0.85) 0 84px, transparent 85px),
+    radial-gradient(circle at 47% 100%, rgba(255, 255, 255, 0.85) 0 70px, transparent 71px),
+    radial-gradient(circle at 68% 100%, rgba(255, 255, 255, 0.85) 0 90px, transparent 91px),
+    radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.85) 0 66px, transparent 67px);
+  pointer-events: none;
+}
+
+/* همه‌ی محتوای کارت بالای ابرها یا ستاره‌های تزئینی دیده می‌شود */
+.current-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* با اضافه شدن کلاس night، رنگ‌های شب جای رنگ‌های روز می‌نشینند */
+.current-card.night {
+  color: var(--cream);
+  background: linear-gradient(200deg, #0a1f5c 0%, #123a9a 60%, #1d55c4 100%);
+}
+
+/* در شب به‌جای ابر، ستاره‌های ریز پشت کارت پخش می‌شوند */
+.current-card.night::after {
+  inset: 0;
+  height: auto;
+  background:
+    radial-gradient(circle, #ffffff 0 1.6px, transparent 2.4px) 18px 26px / 96px 74px,
+    radial-gradient(circle, #cfe3ff 0 1.2px, transparent 2px) 62px 8px / 64px 88px;
+  opacity: 0.7;
+}
+
+/* نام شهر و کشور بالای کارت */
+.current-place {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+/* نماد و دمای فعلی کنار هم */
+.current-main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* نماد بزرگ وضعیت هوا */
+.current-icon {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+/* دمای فعلی؛ خیلی درشت و ضخیم و به رنگ کرم */
+.current-temp {
+  margin: 0;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+/* دمای شب کمی آبی‌تر می‌شود تا روی زمینه‌ی تیره نرم‌تر دیده شود */
+.current-card.night .current-temp {
+  color: #bfe0ff;
+}
+
+/* توضیح وضعیت هوا زیر دما */
+.current-description {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* دمای احساسی، رطوبت و باد در یک شبکه */
+.current-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+/* هر کدام از این سه مورد روی یک زمینه‌ی کرم نیمه‌شفاف و گرد */
+.detail {
+  padding: 10px 16px;
+  color: var(--navy);
+  background: rgba(253, 252, 240, 0.92);
+  border-radius: 22px;
+}
+
+/* در شب، این سه مورد زمینه‌ی شیشه‌ای و نوشته‌ی کرم می‌گیرند */
+.current-card.night .detail {
+  color: var(--cream);
+  background: rgba(253, 252, 240, 0.14);
+}
+
+/* برچسب هر مورد */
+.detail dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* مقدار هر مورد */
+.detail dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+/* در صفحه‌های پهن، هفت کارت پیش‌بینی با پهنای مساوی کنار هم */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* هر کارت پیش‌بینی؛ محتوا زیر هم و وسط‌چین */
+.forecast-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px;
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 28px;
+  overflow-wrap: anywhere;
+}
+
+/* کارت امروز آبی پررنگ است تا از بقیه جدا شود */
+.forecast-card:first-child {
+  color: var(--cream);
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+/* نام روز هفته */
+.forecast-day {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+/* نماد وضعیت هوا در کارت پیش‌بینی */
+.forecast-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+/* بیشترین و کمترین دما زیر هم */
+.forecast-temps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* بیشترین دما با رنگ گرم */
+.forecast-max {
+  font-weight: 900;
+  color: var(--warm);
+}
+
+/* کمترین دما با رنگ سرد */
+.forecast-min {
+  font-weight: 600;
+  color: var(--cool);
+}
+
+/* احتمال بارش */
+.forecast-rain {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* در کارت امروز (زمینه‌ی آبی) دماها و بارش هم کرم می‌شوند تا خوانا بمانند */
+.forecast-card:first-child .forecast-max,
+.forecast-card:first-child .forecast-min,
+.forecast-card:first-child .forecast-rain {
+  color: var(--cream);
+}
+
+/* تا ۷۶۰ پیکسل، نوشته‌ها و فاصله‌ها کمی کوچک می‌شوند تا هفت کارت در یک ردیف جا شوند */
+@media (max-width: 760px) {
+  /* کارت‌ها فاصله‌ی داخلی کمتری می‌گیرند */
+  .forecast-card {
+    padding: 10px 4px;
+    border-radius: 22px;
+  }
+
+  /* نام روز کوچک‌تر */
+  .forecast-day {
+    font-size: 0.85rem;
+  }
+
+  /* نماد کوچک‌تر */
+  .forecast-icon {
+    font-size: 1.6rem;
+  }
+
+  /* دماها کوچک‌تر */
+  .forecast-temps {
+    font-size: 0.85rem;
+  }
+
+  /* احتمال بارش کوچک‌تر */
+  .forecast-rain {
+    font-size: 0.72rem;
+  }
+}
+
+/* زیر ۶۰۰ پیکسل (گوشی) کارت‌های پیش‌بینی زیر هم می‌آیند و هر کدام یک ردیف می‌شود */
+@media (max-width: 599.98px) {
+  /* حاشیه‌ی صفحه کمتر می‌شود */
+  .app {
+    padding: 18px 12px 44px;
+  }
+
+  /* به‌جای هفت ستون، فقط یک ستون */
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* محتوای هر کارت کنار هم، در یک ردیف */
+  .forecast-card {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px;
+    text-align: start;
+    border-radius: 999px;
+  }
+
+  /* نام روز بیشترین جا را می‌گیرد */
+  .forecast-day {
+    flex: 1;
+    font-size: 1rem;
+  }
+
+  /* نماد کمی بزرگ‌تر از حالت متوسط */
+  .forecast-icon {
+    font-size: 1.8rem;
+  }
+
+  /* بیشترین و کمترین دما کنار هم */
+  .forecast-temps {
+    flex-direction: row;
+    gap: 12px;
+    font-size: 1rem;
+  }
+
+  /* احتمال بارش ته ردیف، با عرض ثابت تا همه زیر هم بیفتند */
+  .forecast-rain {
+    min-width: 5.5em;
+    font-size: 0.85rem;
+    text-align: end;
+  }
+
+  /* کارت هوای فعلی کمی فشرده‌تر */
+  .current-card {
+    padding: 20px 20px 64px;
+    border-radius: 28px;
+  }
+
+  /* مورد آخر (سرعت باد) کل عرض را می‌گیرد تا نوشته‌اش شکسته نشود */
+  .detail:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* دمای فعلی کمی کوچک‌تر */
+  .current-temp {
+    font-size: 3rem;
+  }
+
+  /* نماد هوای فعلی کمی کوچک‌تر */
+  .current-icon {
+    font-size: 3.5rem;
+  }
+}

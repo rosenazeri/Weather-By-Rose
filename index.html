@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <h1>هوای شهر من</h1>
+      <button type="button" id="unit-button" class="unit-button"></button>
+    </header>
+
+    <form id="search-form" class="search-form" novalidate>
+      <label for="city-input" class="visually-hidden">نام شهر</label>
+      <input type="text" id="city-input" name="city" placeholder="نام شهر را وارد کنید، مثلاً تبریز" autocomplete="off">
+      <button type="submit" id="search-button" class="search-button">جستجو</button>
+    </form>
+
+    <section id="recent-section" class="recent" hidden>
+      <h2 class="section-title">آخرین شهرها</h2>
+      <div id="recent-list" class="chip-list"></div>
+    </section>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="choices-section" class="choices" hidden>
+      <h2 class="section-title">کدام شهر مدنظر شماست؟</h2>
+      <ul id="choices-list" class="choices-list"></ul>
+    </section>
+
+    <section id="weather-section" hidden>
+      <p id="data-note" class="data-note" hidden></p>
+
+      <article id="current-card" class="current-card">
+        <h2 id="current-place" class="current-place"></h2>
+        <div class="current-main">
+          <span id="current-icon" class="current-icon" role="img"></span>
+          <div>
+            <p id="current-temp" class="current-temp temp"></p>
+            <p id="current-description" class="current-description"></p>
+          </div>
+        </div>
+        <dl class="current-details">
+          <div class="detail">
+            <dt>دمای احساسی</dt>
+            <dd id="current-apparent" class="temp"></dd>
+          </div>
+          <div class="detail">
+            <dt>رطوبت</dt>
+            <dd id="current-humidity"></dd>
+          </div>
+          <div class="detail">
+            <dt>سرعت باد</dt>
+            <dd id="current-wind"></dd>
+          </div>
+        </dl>
+      </article>
+
+      <h2 class="section-title">پیش‌بینی هفت روز آینده</h2>
+      <div id="forecast-list" class="forecast-grid"></div>
+    </section>
+
+  </main>
+</body>
+</html>
