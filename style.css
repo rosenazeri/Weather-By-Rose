@@ -296,14 +296,18 @@ body.loading .chip {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: -46px;
-  height: 130px;
+  bottom: -20px;
+  height: 120px;
   background:
-    radial-gradient(circle at 8% 100%, rgba(255, 255, 255, 0.85) 0 62px, transparent 63px),
-    radial-gradient(circle at 26% 100%, rgba(255, 255, 255, 0.85) 0 84px, transparent 85px),
-    radial-gradient(circle at 47% 100%, rgba(255, 255, 255, 0.85) 0 70px, transparent 71px),
-    radial-gradient(circle at 68% 100%, rgba(255, 255, 255, 0.85) 0 90px, transparent 91px),
-    radial-gradient(circle at 90% 100%, rgba(255, 255, 255, 0.85) 0 66px, transparent 67px);
+    radial-gradient(circle at 6% 100%, #ffffff 0 58px, transparent 59px),
+    radial-gradient(circle at 20% 100%, #ffffff 0 78px, transparent 79px),
+    radial-gradient(circle at 36% 100%, #ffffff 0 62px, transparent 63px),
+    radial-gradient(circle at 52% 100%, #ffffff 0 84px, transparent 85px),
+    radial-gradient(circle at 69% 100%, #ffffff 0 66px, transparent 67px),
+    radial-gradient(circle at 84% 100%, #ffffff 0 80px, transparent 81px),
+    radial-gradient(circle at 98% 100%, #ffffff 0 60px, transparent 61px),
+    linear-gradient(#ffffff, #ffffff) bottom / 100% 50px no-repeat;
+  opacity: 0.92;
   pointer-events: none;
 }
 
@@ -397,6 +401,11 @@ body.loading .chip {
 .detail dt {
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* برچسب هر مورد در شب روشن‌تر است تا روی زمینه‌ی تیره خوانا بماند */
+.current-card.night .detail dt {
+  color: #c9dcf7;
 }
 
 /* مقدار هر مورد */
